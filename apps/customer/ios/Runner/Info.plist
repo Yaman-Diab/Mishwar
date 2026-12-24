@@ -28,6 +28,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>نحتاج الوصول للكاميرا حتى تقدر تلتقط صوراً من زيارتك وترفقها بتقييمك</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>منستخدم موقعك لنحسب بُعد المزارع عنك ونرتّبها حسب الأقرب</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>نحتاج الوصول لمكتبة الصور حتى تقدر ترفق صوراً من زيارتك بتقييمك</string>
 	<key>UIApplicationSceneManifest</key>

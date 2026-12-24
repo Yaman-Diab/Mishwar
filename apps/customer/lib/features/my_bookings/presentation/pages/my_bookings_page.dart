@@ -61,22 +61,6 @@ class _MyBookingsViewState extends State<_MyBookingsView> {
     );
   }
 
-  void _showToast(String message) {
-    final colors = context.colors;
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message, textAlign: TextAlign.center),
-          backgroundColor: colors.primary,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13.r)),
-          margin: EdgeInsets.only(left: 18.w, right: 18.w, bottom: 20.h),
-          duration: const Duration(milliseconds: 2200),
-        ),
-      );
-  }
-
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -284,7 +268,7 @@ class _MyBookingsViewState extends State<_MyBookingsView> {
           SizedBox(height: 24.h),
           Center(
             child: ElevatedButton(
-              onPressed: () => _showToast('my_bookings_explore_placeholder_toast'.tr()),
+              onPressed: () => context.go('/home'),
               child: Text(
                 'my_bookings_explore_cta'.tr(),
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.5.sp),

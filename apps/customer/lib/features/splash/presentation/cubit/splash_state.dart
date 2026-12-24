@@ -15,6 +15,10 @@ class SplashDestinationOnboarding extends SplashState {
   const SplashDestinationOnboarding();
 }
 
+class SplashDestinationHome extends SplashState {
+  const SplashDestinationHome();
+}
+
 class SplashDestinationLogin extends SplashState {
   const SplashDestinationLogin();
 }

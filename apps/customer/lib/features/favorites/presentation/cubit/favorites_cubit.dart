@@ -64,6 +64,7 @@ class FavoritesCubit extends Cubit<FavoritesState> {
     if (pending == null) return;
 
     final result = await _removeFavorite(RemoveFavoriteParams(farmId: pending.farmId));
+    if (isClosed) return;
     result.fold(
       (failure) {
         // فشل الحذف فعلياً بالخادم — نعيد العنصر لمكانه بدل ترك تناقض

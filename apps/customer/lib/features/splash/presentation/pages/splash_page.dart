@@ -288,6 +288,8 @@ class _SplashViewState extends State<_SplashView>
         switch (state) {
           case SplashDestinationOnboarding():
             context.go('/onboarding');
+          case SplashDestinationHome():
+            context.go('/home');
           case SplashDestinationLogin():
             context.go('/login');
           case SplashLoading():

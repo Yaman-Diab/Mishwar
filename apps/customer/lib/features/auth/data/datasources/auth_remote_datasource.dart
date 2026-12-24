@@ -91,6 +91,9 @@ class AuthRemoteDataSource {
     }
   }
 
+  /// الجلسة التي استعادها Supabase من التخزين المحلي عند الإقلاع.
+  bool get hasSession => _client.auth.currentSession != null;
+
   Future<UserModel?> getCurrentUser() async {
     final authUser = _client.auth.currentUser;
     if (authUser == null) return null;

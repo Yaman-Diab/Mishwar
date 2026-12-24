@@ -115,8 +115,7 @@ class _AuthViewState extends State<_AuthView> {
               backgroundColor: colors.primary,
             ),
           );
-          // TODO: بعد بناء شاشة رئيسية للمستخدم المسجَّل، وجّه إليها هنا
-          // بدل ترك المستخدم على شاشة تسجيل الدخول نفسها.
+          context.go('/home');
         } else if (state is AuthError) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(

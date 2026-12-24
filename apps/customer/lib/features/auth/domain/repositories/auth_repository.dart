@@ -21,6 +21,9 @@ abstract class AuthRepository {
 
   Future<Either<Failure, UserEntity?>> getCurrentUser();
 
+  /// فحص محلي بلا شبكة — بخلاف [getCurrentUser] الذي يجلب الملف الشخصي.
+  Future<Either<Failure, bool>> hasActiveSession();
+
   /// يرسل رمز تحقق مكوّن من 6 أرقام لبريد/هاتف [identifier] لإعادة
   /// تعيين كلمة المرور.
   Future<Either<Failure, void>> requestPasswordReset({required String identifier});

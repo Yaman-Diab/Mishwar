@@ -38,6 +38,11 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
       ),
+      // الـSnackBars بالتطبيق خلفيتها داكنة دائماً (primary)، فلا نترك لون
+      // النص للافتراضي الذي ينقلب داكناً بالوضع الليلي.
+      snackBarTheme: SnackBarThemeData(
+        contentTextStyle: TextStyle(color: colors.surface, fontSize: 14.sp),
+      ),
       cardTheme: CardThemeData(
         color: colors.surface,
         elevation: 0,

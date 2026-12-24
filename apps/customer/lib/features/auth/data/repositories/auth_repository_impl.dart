@@ -67,6 +67,11 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<Either<Failure, bool>> hasActiveSession() async {
+    return Right(_remoteDataSource.hasSession);
+  }
+
+  @override
   Future<Either<Failure, void>> requestPasswordReset({required String identifier}) async {
     try {
       await _remoteDataSource.requestPasswordReset(identifier);

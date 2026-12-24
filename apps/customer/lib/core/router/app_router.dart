@@ -6,6 +6,7 @@ import '../../features/booking/presentation/pages/booking_args.dart';
 import '../../features/booking/presentation/pages/booking_page.dart';
 import '../../features/farm_details/presentation/pages/farm_details_page.dart';
 import '../../features/favorites/presentation/pages/favorites_page.dart';
+import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/my_bookings/presentation/pages/my_bookings_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/reviews/presentation/pages/submit_review_args.dart';
@@ -34,6 +35,11 @@ final GoRouter appRouter = GoRouter(
       path: '/password-reset',
       name: 'password-reset',
       builder: (context, state) => const PasswordResetPage(),
+    ),
+    GoRoute(
+      path: '/home',
+      name: 'home',
+      builder: (context, state) => const HomePage(),
     ),
     GoRoute(
       path: '/farm-details',

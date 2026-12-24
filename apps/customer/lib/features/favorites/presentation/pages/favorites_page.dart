@@ -2,13 +2,20 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mashwar_core/mashwar_core.dart';
 
 import '../../../../core/di/injection.dart';
+import '../../../../core/router/farm_navigation.dart';
+import '../../../../core/widgets/farm_card.dart';
+import '../../../location/domain/services/geo_distance.dart';
+import '../../../location/domain/services/region_catalog.dart';
+import '../../../location/presentation/cubit/location_cubit.dart';
+import '../../../location/presentation/cubit/location_state.dart';
+import '../../../location/presentation/widgets/location_labels.dart';
 import '../../domain/entities/favorite_farm_entity.dart';
 import '../cubit/favorites_cubit.dart';
 import '../cubit/favorites_state.dart';
-import '../widgets/favorite_farm_card.dart';
 
 class FavoritesPage extends StatelessWidget {
   const FavoritesPage({super.key});
@@ -58,6 +65,7 @@ class _FavoritesViewState extends State<_FavoritesView> {
           label: 'favorites_undo'.tr(),
           textColor: context.colors.secondary,
           onPressed: () {
+            if (cubit.isClosed) return;
             cubit.undoRemoval();
             _showSnack('favorites_restored_toast'.tr());
           },
@@ -79,10 +87,14 @@ class _FavoritesViewState extends State<_FavoritesView> {
     });
   }
 
-  void _openFarmDetails(FavoriteFarmEntity farm) {
-    // ⚠️ لا مسار تفاصيل مزرعة بمعرّف حقيقي بعد — راجع تعليق
-    // FarmDetailsPage. سيُستبدل بتنقّل فعلي فور دعم ذلك.
-    _showSnack('favorites_details_pending_toast'.tr());
+  /// الـSnackBar عالمي ويبقى بعد مغادرة الصفحة، فنثبّت الحذف المعلَّق
+  /// قبل الخروج حتى لا يُضغط "تراجع" على Cubit مغلق.
+  Future<void> _leave() async {
+    final cubit = context.read<FavoritesCubit>();
+    final navigator = Navigator.of(context);
+    ScaffoldMessenger.of(context).removeCurrentSnackBar();
+    await cubit.commitPendingRemoval();
+    if (mounted) navigator.pop();
   }
 
   @override
@@ -96,14 +108,20 @@ class _FavoritesViewState extends State<_FavoritesView> {
         }
       },
       builder: (context, state) {
-        return Scaffold(
-          backgroundColor: colors.background,
-          body: SafeArea(
-            child: Column(
-              children: [
-                _buildHeader(colors, state),
-                Expanded(child: _buildBody(context, colors, state)),
-              ],
+        return PopScope(
+          canPop: state.pendingRemoval == null,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) _leave();
+          },
+          child: Scaffold(
+            backgroundColor: colors.background,
+            body: SafeArea(
+              child: Column(
+                children: [
+                  _buildHeader(colors, state),
+                  Expanded(child: _buildBody(context, colors, state)),
+                ],
+              ),
             ),
           ),
         );
@@ -171,18 +189,38 @@ class _FavoritesViewState extends State<_FavoritesView> {
       return _buildEmpty(colors);
     }
 
+    final location = context.watch<LocationCubit>().state;
+
     return ListView.separated(
       padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 30.h),
       itemCount: state.favorites.length,
       separatorBuilder: (context, index) => SizedBox(height: 14.h),
       itemBuilder: (context, index) {
         final farm = state.favorites[index];
-        return FavoriteFarmCard(
-          farm: farm,
-          onTap: () => _openFarmDetails(farm),
-          onRemove: () => _handleRemove(farm),
+        final region = farm.region;
+        return FarmCard(
+          name: farm.name,
+          region: region == null ? null : regionDisplayName(region),
+          distance: _distanceTo(context, farm, location),
+          rating: farm.rating,
+          isVerified: farm.isVerified,
+          pricePerDay: farm.pricePerDay,
+          isFavorite: true,
+          onTap: () => openFarmDetails(context, farm.farmId),
+          onToggleFavorite: () => _handleRemove(farm),
         );
       },
+    );
+  }
+
+  /// null لو منطقة المزرعة غير معروفة — لا نخترع مسافة.
+  String? _distanceTo(BuildContext context, FavoriteFarmEntity farm, LocationState location) {
+    final center = RegionCatalog.centerOf(farm.region);
+    if (center == null) return null;
+    return distanceLabel(
+      distanceKmBetween(location.anchor, center),
+      fromUser: location.isFromUser,
+      localeCode: context.locale.languageCode,
     );
   }
 
@@ -216,7 +254,7 @@ class _FavoritesViewState extends State<_FavoritesView> {
         SizedBox(height: 26.h),
         Center(
           child: ElevatedButton(
-            onPressed: () => _showSnack('my_bookings_explore_placeholder_toast'.tr()),
+            onPressed: () => context.go('/home'),
             child: Text(
               'favorites_explore_cta'.tr(),
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.5.sp),
