@@ -5,10 +5,11 @@ import '../../../location/domain/entities/geo_point.dart';
 import '../../../location/domain/services/region_catalog.dart';
 import '../../domain/entities/home_farm.dart';
 
-/// ⚠️ بيانات تجريبية ثابتة (نقطة التصحيح الوحيدة). جدول `farms` الموثّق
-/// لا يحوي ما تحتاجه هذه الشاشة: الإحداثيات، السعة، التقييم المجمَّع،
-/// نوع العقار والمناسبة، "طلب مرتفع"، والوسوم. الإحداثيات هنا وهمية
-/// قرب بلدة كل مزرعة. المزرعة الأولى تحمل معرّف مزرعة التفاصيل التجريبية.
+/// ⚠️ بيانات تجريبية ثابتة (نقطة التصحيح الوحيدة) لحين الربط بجدول
+/// `farms`. المخطط الموثّق يحوي `latitude/longitude` و`max_guests`
+/// و`property_type`، ولا يحوي: التقييم المجمَّع، نوع المناسبة، "طلب
+/// مرتفع"، والوسوم. الإحداثيات هنا وهمية قرب بلدة كل مزرعة. المزرعة
+/// الأولى تحمل معرّف مزرعة التفاصيل التجريبية.
 @lazySingleton
 class HomeDemoDataSource {
   List<HomeFarm> getFarms(String localeCode) {
